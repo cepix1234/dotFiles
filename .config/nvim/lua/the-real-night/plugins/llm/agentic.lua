@@ -14,12 +14,12 @@ vim.keymap.set({ 'n', 'v' }, '<leader>c`', function()
     require("agentic").new_session()
 end)
 
-vim.keymap.set('n', '<leader>c,', function()
+vim.keymap.set('n', '<leader>cr,', function()
     require("agentic").restore_session()
 end)
 
-vim.keymap.set('n', '<leader>cD', function()
-    require("agentic").add_current_line_diagnostics()
+vim.keymap.set('n', '<leader>ca', function()
+    require("agentic").add_selection_or_file_to_context()
 end)
 
 vim.keymap.set('n', '<leader>aD', function()
