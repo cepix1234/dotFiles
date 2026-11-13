@@ -24,6 +24,16 @@ Hooks.register(Hooks.type.SWITCH, function(path, prev_path)
     update_on_switch(path, prev_path)
     local tmuxUtil = require "the-real-night.tmux-setup"
     tmuxUtil.dir_change(path)
+
+    local ok, registry = pcall(require, 'agentic.session_registry')
+    if ok then
+        local session = registry.sessions[vim.api.nvim_get_current_tabpage()]
+        local was_open = session and session.widget and session.widget:is_open()
+        if was_open or vim.g.agentic_worktree_switch_pending then
+            require('agentic').new_session()
+        end
+    end
+    vim.g.agentic_worktree_switch_pending = false
 end)
 
 local function slugify_branch(name)
